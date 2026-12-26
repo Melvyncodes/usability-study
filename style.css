@@ -31,3 +31,13 @@ textarea { display: block; margin-top: .4rem; resize: vertical; padding: .65rem;
 :focus-visible { outline: 3px solid #0072c3; outline-offset: 3px; }
 header :focus-visible { outline-color: #78a9ff; }
 @media(max-width: 44rem) { .board { display: block; } }
+
+
+/* Protect unsaved study notes and make partial exports explicit */
+#progress{font-variant-numeric:tabular-nums;font-weight:600}#choices label{padding-block:.45rem;cursor:pointer}#note{resize:vertical;line-height:1.6}#status:not(:empty){padding:.7rem 1rem;border-left:3px solid #285cb4;background:#edf5ff;color:#17365c}#tasks button{white-space:normal;text-align:left}
+:where(h1,h2,h3){text-wrap:balance}
+:where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(button,select,summary){cursor:pointer}
+:where(button:disabled,select:disabled){cursor:default}
+@media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}

@@ -19,7 +19,12 @@ for (const outcome of outcomes) {
   label.append(radio, " " + outcome);
   byId("choices").append(label);
 }
+function warnOnExit(event){
+  event.preventDefault();
+  event.returnValue=true;
+}
 function markDraft() {
+  window.addEventListener('beforeunload',warnOnExit);
   drafts.set(current.id, { outcome: byId("sheet").elements.outcome.value, note: byId("note").value });
   mode.disabled = true;
   saved.delete(current.id);
@@ -66,11 +71,15 @@ byId("sheet").addEventListener("submit", event => {
   } catch (error) { byId("status").textContent = error.message; }
 });
 byId("download").addEventListener("click", () => {
+  if(drafts.size>saved.size&&!confirm("Unsaved drafts are excluded. Download only the saved tasks?"))return;
   const file = new Blob([report(mode.value, [...saved.values()])], {type: "text/plain;charset=utf-8"});
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
   link.download = "field-record-" + mode.value.toLowerCase().replace(" ", "-") + ".txt";
   link.click();
+  if(drafts.size===saved.size)window.removeEventListener("beforeunload",warnOnExit);
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 showTask(current);
+
+
