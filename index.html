@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Record · Mend Ticket study</title><link rel="stylesheet" href="./style.css"></head><body><main>
+<header><h1>Field Record</h1><p>A moderator’s worksheet for the Mend Ticket usability study.</p>
+<a href="https://melvyncodes.github.io/product-concept-research/" target="_blank" rel="noopener">Open Mend Ticket in another tab ↗</a></header>
+<div class="board"><aside><label for="mode">Session type</label><select id="mode"><option>Rehearsal</option><option>Observed session</option></select>
+<p id="guidance"></p><h2>Task sheet</h2><nav aria-label="Study tasks" id="tasks"></nav>
+<p id="progress"></p><button type="button" id="download" disabled>Download session report</button>
+<p class="fine">Notes stay in this tab. Download before reloading. Use a fresh tab for each session.</p></aside>
+<form id="sheet"><h2 id="title"></h2><p class="prompt" id="prompt"></p>
+<details><summary>Moderator success criterion</summary><p id="criterion"></p></details>
+<fieldset><legend>Outcome</legend><div id="choices"></div></fieldset>
+<label for="note">What did you observe?</label><textarea id="note" maxlength="400" rows="4" required aria-describedby="hint"></textarea>
+<p id="hint" class="fine">Describe an action you saw. Leave out names and contact details.</p>
+<button class="primary">Save task record</button><p role="status" id="status"></p></form></div>
+</main><script type="module" src="./app.mjs"></script></body></html>

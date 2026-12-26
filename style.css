@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+:root { font: 100%/1.55 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #161616; background: #f2f4f8; }
+body { margin: 0; }
+main { max-width: 68rem; margin: auto; }
+header { color: white; background: #001141; padding: clamp(1.4rem,5vw,4rem); border-bottom: .5rem solid #78a9ff; }
+h1 { font-weight: 400; font-size: clamp(2.8rem,7vw,5.6rem); line-height: 1; letter-spacing: -.045em; margin: 0; }
+header a { color: #d0e2ff; }
+.board { display: grid; grid-template-columns: minmax(14rem,1fr) minmax(0,2fr); }
+aside, form { padding: clamp(1.25rem,3vw,2.5rem); }
+aside { background: #edf5ff; }
+form { background: white; }
+h2 { line-height: 1.2; margin: .8rem 0; }
+form h2 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 500; }
+label, legend { font-weight: 600; }
+button, select, textarea { font: inherit; color: inherit; }
+button, select { padding: .6rem .8rem; }
+button { cursor: pointer; border: 1px solid #4d5358; background: white; }
+button:disabled { opacity: .65; cursor: default; }
+aside select, nav button, textarea { width: 100%; }
+nav button { text-align: left; margin-bottom: .35rem; }
+nav button[aria-current="step"] { border-left: .4rem solid #0043ce; font-weight: 700; }
+.prompt { font-size: 1.22rem; max-width: 44ch; }
+details { border-block: 1px solid #697077; padding: .65rem 0; }
+summary { cursor: pointer; }
+fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+#choices { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+#choices label { padding: .35rem 0; font-weight: 400; }
+textarea { display: block; margin-top: .4rem; resize: vertical; padding: .65rem; }
+.fine { font-size: .93rem; color: #343a3f; }
+.primary { color: white; background: #0043ce; border: 1px solid #0043ce; }
+:focus-visible { outline: 3px solid #0072c3; outline-offset: 3px; }
+header :focus-visible { outline-color: #78a9ff; }
+@media(max-width: 44rem) { .board { display: block; } }
