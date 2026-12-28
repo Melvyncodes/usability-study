@@ -1,43 +1,54 @@
 * { box-sizing: border-box; }
-:root { font: 100%/1.55 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #161616; background: #f2f4f8; }
+:root { font: 100%/1.55 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #202B20; background: #F7F5EF; }
 body { margin: 0; }
 main { max-width: 68rem; margin: auto; }
-header { color: white; background: #001141; padding: clamp(1.4rem,5vw,4rem); border-bottom: .5rem solid #78a9ff; }
+header { color: #FFFDF8; background: #202B20; padding: clamp(1.4rem,5vw,4rem); border-bottom: .5rem solid #9CAF88; }
 h1 { font-weight: 400; font-size: clamp(2.8rem,7vw,5.6rem); line-height: 1; letter-spacing: -.045em; margin: 0; }
-header a { color: #d0e2ff; }
+header a { color: #DEE6D6; }
 .board { display: grid; grid-template-columns: minmax(14rem,1fr) minmax(0,2fr); }
 aside, form { padding: clamp(1.25rem,3vw,2.5rem); }
-aside { background: #edf5ff; }
-form { background: white; }
+aside { background: #DEE6D6; }
+form { background: #FFFDF8; }
 h2 { line-height: 1.2; margin: .8rem 0; }
 form h2 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 500; }
 label, legend { font-weight: 600; }
 button, select, textarea { font: inherit; color: inherit; }
 button, select { padding: .6rem .8rem; }
-button { cursor: pointer; border: 1px solid #4d5358; background: white; }
+button { cursor: pointer; border: 1px solid #43543B; background: #FFFDF8; }
 button:disabled { opacity: .65; cursor: default; }
 aside select, nav button, textarea { width: 100%; }
 nav button { text-align: left; margin-bottom: .35rem; }
-nav button[aria-current="step"] { border-left: .4rem solid #0043ce; font-weight: 700; }
+nav button[aria-current="step"] { border-left: .4rem solid #202B20; font-weight: 700; }
 .prompt { font-size: 1.22rem; max-width: 44ch; }
-details { border-block: 1px solid #697077; padding: .65rem 0; }
+details { border-block: 1px solid #6A795D; padding: .65rem 0; }
 summary { cursor: pointer; }
 fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
 #choices { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 #choices label { padding: .35rem 0; font-weight: 400; }
 textarea { display: block; margin-top: .4rem; resize: vertical; padding: .65rem; }
-.fine { font-size: .93rem; color: #343a3f; }
-.primary { color: white; background: #0043ce; border: 1px solid #0043ce; }
-:focus-visible { outline: 3px solid #0072c3; outline-offset: 3px; }
-header :focus-visible { outline-color: #78a9ff; }
+.fine { font-size: .93rem; color: #202B20; }
+.primary { color: #FFFDF8; background: #202B20; border: 1px solid #202B20; }
+:focus-visible { outline: 3px solid #A52A1C; outline-offset: 3px; }
+header :focus-visible { outline-color: #9CAF88; }
 @media(max-width: 44rem) { .board { display: block; } }
 
 
 /* Protect unsaved study notes and make partial exports explicit */
-#progress{font-variant-numeric:tabular-nums;font-weight:600}#choices label{padding-block:.45rem;cursor:pointer}#note{resize:vertical;line-height:1.6}#status:not(:empty){padding:.7rem 1rem;border-left:3px solid #285cb4;background:#edf5ff;color:#17365c}#tasks button{white-space:normal;text-align:left}
+#progress{font-variant-numeric:tabular-nums;font-weight:600}#choices label{padding-block:.45rem;cursor:pointer}#note{resize:vertical;line-height:1.6}#status:not(:empty){padding:.7rem 1rem;border-left:3px solid #E8412C;background:#DEE6D6;color:#202B20}#tasks button{white-space:normal;text-align:left}
 :where(h1,h2,h3){text-wrap:balance}
 :where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
 :where(button,select,summary){cursor:pointer}
 :where(button:disabled,select:disabled){cursor:default}
 @media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}
+
+/* Sage, off-white and tomato red */
+header{background:#9CAF88;color:#202B20;border-color:#202B20}
+header a{color:#202B20}
+nav button[aria-current=step]{border-left-color:#E8412C}
+.primary{background:#E8412C;color:#160D08;border-color:#E8412C}
+#status:not(:empty){border-left-color:#43543B}
+#choices input{accent-color:#202B20}
+@media screen {
+  :is(button,a,select,input,textarea,summary):focus-visible { outline: 3px solid #202B20; outline-offset: 3px; box-shadow: 0 0 0 3px #FFFDF8; }
+}
